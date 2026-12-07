@@ -1,3 +1,15 @@
 source
-| extend TimeGenerated = coalesce(todatetime(timestamp), now())
-| project TimeGenerated, Event = pack_all()
+| extend Event = parse_json(RawData)
+| project
+    TimeGenerated = coalesce(todatetime(replace_string(tostring(Event.timestamp), "+0000", "Z")), TimeGenerated),
+    EventType = tostring(Event.event_type),
+    SrcIP = tostring(Event.src_ip),
+    DestIP = tostring(Event.dest_ip),
+    SrcPort = toint(Event.src_port),
+    DestPort = toint(Event.dest_port),
+    Protocol = tostring(Event.proto),
+    Signature = tostring(Event.alert.signature),
+    SignatureID = toint(Event.alert.signature_id),
+    Severity = toint(Event.alert.severity),
+    HTTPMethod = tostring(Event.http.http_method),
+    HTTPStatus = toint(Event.http.status)
