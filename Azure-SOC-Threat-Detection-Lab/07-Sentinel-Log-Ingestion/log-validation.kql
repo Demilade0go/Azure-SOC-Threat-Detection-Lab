@@ -1,4 +1,16 @@
 suricata_CL
-| where TimeGenerated > ago(1h)
-| project TimeGenerated, EventType=tostring(Event.event_type), SrcIP=tostring(Event.src_ip), DestIP=tostring(Event.dest_ip), Signature=tostring(Event.alert.signature)
+| where TimeGenerated > ago(24h)
+| extend Event = parse_json(RawData)
+| extend EventTimestamp = todatetime(replace_string(tostring(Event.timestamp), "+0000", "Z"))
+| project
+    TimeGenerated,
+    EventTimestamp,
+    EventType = tostring(Event.event_type),
+    SrcIP = tostring(Event.src_ip),
+    DestIP = tostring(Event.dest_ip),
+    DestPort = toint(Event.dest_port),
+    Signature = tostring(Event.alert.signature),
+    SignatureID = toint(Event.alert.signature_id),
+    HTTPMethod = tostring(Event.http.http_method),
+    HTTPStatus = toint(Event.http.status)
 | order by TimeGenerated desc
