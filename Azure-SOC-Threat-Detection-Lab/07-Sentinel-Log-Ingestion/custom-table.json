@@ -1,1 +1,17 @@
-{}
+{
+  "properties": {
+    "schema": {
+      "name": "suricata_CL",
+      "columns": [
+        {
+          "name": "TimeGenerated",
+          "type": "DateTime"
+        },
+        {
+          "name": "RawData",
+          "type": "string"
+        }
+      ]
+    }
+  }
+}
