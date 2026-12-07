@@ -1,14 +1,15 @@
-# Example only: replace eth0 and VNI after inspecting the actual traffic.
 [Unit]
 Description=Lab VXLAN receive interface
 Wants=network-online.target
 After=network-online.target
 Before=suricata.service
+
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-ExecStart=/usr/sbin/ip link add vxlan0 type vxlan id 27 dev eth0 dstport 4789 nolearning
+ExecStart=/usr/sbin/ip link add vxlan0 type vxlan id 27 local 10.0.2.4 remote 10.0.1.4 dstport 4789 nolearning
 ExecStart=/usr/sbin/ip link set vxlan0 up
 ExecStop=/usr/sbin/ip link delete vxlan0
+
 [Install]
 WantedBy=multi-user.target
