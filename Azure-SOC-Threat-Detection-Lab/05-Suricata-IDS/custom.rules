@@ -1,1 +1,1 @@
-# Add lab-specific rules after review and validation.
+alert http any any -> $HOME_NET 3000 (msg:"LAB TEST: HTTP HEAD request to Juice Shop"; flow:established,to_server; http.method; content:"HEAD"; sid:1000001; rev:1;)
