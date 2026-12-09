@@ -1,1 +1,68 @@
-{}
+{
+  "name": "dcr-suricata-logs",
+  "kind": "Linux",
+  "location": "eastus2",
+  "properties": {
+    "dataSources": {
+      "logFiles": [
+        {
+          "streams": [
+            "Custom-Text-suricata"
+          ],
+          "filePatterns": [
+            "/var/log/suricata/eve.json"
+          ],
+          "format": "text",
+          "settings": {
+            "text": {
+              "recordStartTimestampFormat": "ISO 8601"
+            }
+          },
+          "name": "Custom-Text-suricata"
+        }
+      ]
+    },
+    "destinations": {
+      "logAnalytics": [
+        {
+          "name": "la--360493938",
+          "workspace": "azure-soc-lab-law"
+        }
+      ]
+    },
+    "dataFlows": [
+      {
+        "streams": [
+          "Custom-Text-suricata"
+        ],
+        "destinations": [
+          "la--360493938"
+        ],
+        "transformKql": "source",
+        "outputStream": "Custom-suricata_CL"
+      }
+    ],
+    "streamDeclarations": {
+      "Custom-Text-suricata": {
+        "columns": [
+          {
+            "name": "TimeGenerated",
+            "type": "datetime"
+          },
+          {
+            "name": "RawData",
+            "type": "string"
+          },
+          {
+            "name": "FilePath",
+            "type": "string"
+          },
+          {
+            "name": "Computer",
+            "type": "string"
+          }
+        ]
+      }
+    }
+  }
+}
